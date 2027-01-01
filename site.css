@@ -552,6 +552,154 @@ footer {
 .toc a:hover {
   color: var(--blue);
 }
+.note-bar:not([hidden]),
+.note-head,
+.note-actions,
+#note-list section > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.note-bar,
+.note-actions,
+#note-list section > div {
+  font-size: 14px;
+  color: var(--muted);
+}
+.note-bar {
+  margin-top: 18px;
+}
+.note-bar + .prose {
+  margin-top: 16px;
+}
+#notes-open,
+#note-refresh,
+#note-list button,
+#note-list a {
+  color: var(--blue);
+}
+#notes-open {
+  background: var(--tint);
+  padding: 5px 10px;
+  border-radius: 8px;
+}
+#note-add[hidden] {
+  display: none;
+}
+#note-add,
+#note-form .note-primary {
+  color: var(--paper);
+  background: var(--blue);
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 7px 14px;
+}
+#note-add {
+  position: fixed;
+  z-index: 5;
+  box-shadow: 0 4px 14px #10284a35;
+  user-select: none;
+  touch-action: manipulation;
+}
+#note-add:disabled {
+  cursor: default;
+}
+::highlight(public-notes) {
+  background-color: #ffbb304a;
+  text-decoration: underline #df9826;
+}
+::highlight(focused-note) {
+  background-color: #ffbb3080;
+}
+#notes {
+  width: min(92vw, 540px);
+  overflow: hidden;
+}
+.note-head {
+  padding: 16px 22px;
+  border-bottom: 1px solid var(--line);
+  justify-content: space-between;
+}
+.note-head h2 {
+  font-size: 19px;
+}
+#note-close {
+  width: 34px;
+  height: 34px;
+}
+.note-content {
+  padding: 20px 22px;
+  max-height: calc(85dvh - 68px);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.note-content blockquote,
+#note-list .note-quote {
+  display: block;
+  margin: 8px 0 16px;
+  background: var(--bg);
+  border-left: 3px solid var(--blue);
+  padding: 9px 13px;
+  color: var(--ink);
+  text-align: left;
+  width: 100%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 22vh;
+  overflow: auto;
+  font-size: 15px;
+}
+#note-form textarea {
+  width: 100%;
+  resize: vertical;
+  display: block;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: inherit;
+  outline-color: var(--blue);
+}
+#note-form p,
+#note-list small {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 10px 0;
+  display: block;
+}
+#note-form {
+  margin-bottom: 20px;
+}
+.note-actions {
+  justify-content: space-between;
+}
+#note-list section {
+  border-top: 1px dashed var(--line);
+  padding-block: 10px;
+  margin-top: 12px;
+}
+#note-list p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin-block: 10px;
+}
+#note-list a:hover,
+#note-list button:hover,
+#note-refresh:hover {
+  text-decoration: underline;
+}
+#note-list > a {
+  display: block;
+  margin-top: 10px;
+  font-size: 14px;
+}
+#note-refresh:disabled {
+  color: var(--muted);
+  cursor: wait;
+}
 .prose {
   margin-top: 28px;
   padding-top: 18px;
